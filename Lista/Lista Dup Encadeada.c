@@ -6,8 +6,8 @@
 typedef struct lista2{
     int info;
     struct lista2* prox;
-    struct lists2* ant;
-}TLista2
+    struct lista2* ant;
+}TLista2;
 typedef TLista2 *PLista2;
 
 //1 - Busca (SERVE PARA A SIMPLES ENCADEADA)
@@ -91,9 +91,9 @@ void lista_imprime2 (PLista2 l) {
 
 //5 - Liberação (IGUAL DA SIMPLES ENCADEADA)
 
-void lista_libera (PLista l){
+void lista_libera (PLista2 l){
     if(l == NULL) return;
-    PLista p = l;
+    PLista2 p = l;
     while(p != NULL){
         l = p->prox;
         free(p);

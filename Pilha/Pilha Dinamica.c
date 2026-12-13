@@ -76,6 +76,7 @@ PPilha libera(PPilha pilha){
 PPilha busca(PPilha pilha, int i){
     if(pilha == NULL) return pilha;
     int j;
+    PPilha p;
     for(PPilha p = pilha; p != NULL && p->info != i; p = p->prox);
     if(p != NULL)
         printf("Elemento na pilha.\n");
