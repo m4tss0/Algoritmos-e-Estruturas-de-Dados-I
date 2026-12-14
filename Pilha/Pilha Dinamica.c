@@ -25,7 +25,7 @@ int vazia(PPilha pilha){
 
 // 2. PUSH (Empilhar)
 
-PPilha Push(PPilha pilha, int i){
+PPilha Push(PPilha pilha, int i){ //Apenas consulta o topo, não precisa ser ponteiro (por referência), passo como v
     PPilha novo = (PPilha) malloc(sizeof(TPilha));
     if(novo == NULL) return pilha;
     novo->info = i;
@@ -35,7 +35,7 @@ PPilha Push(PPilha pilha, int i){
 
 // 3. POP (Desempilhar)
 
-PPilha pop(PPilha pilha, int *v){
+PPilha Pop(PPilha pilha, int *v){ //Irá alterar o valor de v, então precisa ser ponteiro(por referência), passo como &v
     PPilha p = pilha;
     if(pilha == NULL) return pilha;
     *v = p->info;
@@ -77,7 +77,7 @@ PPilha busca(PPilha pilha, int i){
     if(pilha == NULL) return pilha;
     int j;
     PPilha p;
-    for(PPilha p = pilha; p != NULL && p->info != i; p = p->prox);
+    for(p = pilha; p != NULL && p->info != i; p = p->prox);
     if(p != NULL)
         printf("Elemento na pilha.\n");
     else
@@ -97,3 +97,4 @@ PPilha busca(PPilha pilha, int i){ //Essa versão vai destruindo com o pop
     printf("Elemento não encontrado\n");
     return NULL;                     // a pilha foi toda removida
 }
+
