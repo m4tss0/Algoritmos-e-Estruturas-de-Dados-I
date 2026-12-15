@@ -91,5 +91,3 @@ int primeiro(PFila f, int *v) {
    *v = f->ini->info;
    return 1;
 }
-
-
