@@ -16,18 +16,20 @@ typedef struct fila{
 typedef TFila *PFila;
 
 /*Estrutura do tipo FIFO (First In, First Out)*/
+/*ATENÇÃO: FILA NÃO É NULA AO CRIAR, APENAS SE INICIALIZÁ-LAS ASSIM, MAS O NÓ PODE SER*/
 
 // 1. Inicializar
 
 PFila cria(){
     PFila f = (PFila) malloc(sizeof(TFila));
+    if(f == NULL) return NULL;
     f->ini = f->fim = NULL;
     return(f);
 }
 
 // 2. Inserção
 
-PFila insere(PFila f, int v){
+PFila inserir(PFila f, int v){
     PNo novo = (PNo) malloc(sizeof(TNo));
     if(novo == NULL) return f;
     novo->info = v;
@@ -40,7 +42,7 @@ PFila insere(PFila f, int v){
 
 // 3. Remoção
 
-PFila remove(PFila f, int *v){
+PFila remover(PFila f, int *v){ //Lembrar de não nomear remove(Pois é uma função de <stdio.h>)
     if(f->ini == NULL) return f; //Fila vazia
     else{
         PNo p = f->ini;
