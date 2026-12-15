@@ -25,7 +25,7 @@ int vazia(PPilha pilha){
 
 // 2. PUSH (Empilhar)
 
-PPilha Push(PPilha pilha, int i){ //Apenas consulta o topo, não precisa ser ponteiro (por referência), passo como v
+PPilha Push(PPilha pilha, int i){ //Não precisa ser ponteiro (por referência), passo como v
     PPilha novo = (PPilha) malloc(sizeof(TPilha));
     if(novo == NULL) return pilha;
     novo->info = i;
